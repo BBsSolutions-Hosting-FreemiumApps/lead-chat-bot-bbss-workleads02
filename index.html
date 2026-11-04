@@ -31,6 +31,7 @@
   a{color:inherit}
   .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 
+  /* ---------- Header ---------- */
   header.site{position:sticky;top:0;z-index:50;background:rgba(12,35,64,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(165,243,252,.15)}
   .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px;max-width:1080px;margin:0 auto}
   .logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;letter-spacing:.2px}
@@ -47,6 +48,7 @@
   .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
   @media(max-width:760px){.nav-links a:not(.btn){display:none}}
 
+  /* ---------- Hero ---------- */
   .hero{background:linear-gradient(180deg,var(--navy-deep) 0%,#0d2c4f 60%,#10406b 100%);color:#eaf6ff;position:relative;overflow:hidden}
   .hero .waves{position:absolute;left:0;right:0;bottom:-2px;width:100%;pointer-events:none}
   .hero-inner{position:relative;padding:84px 24px 130px;max-width:880px;margin:0 auto;text-align:center}
@@ -57,6 +59,7 @@
   .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
   .hero-note{margin-top:18px;font-size:.85rem;color:#8fb4cc}
 
+  /* ---------- Sections ---------- */
   section{padding:78px 0}
   .kicker{color:var(--amber-deep);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem}
   h2{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.2;margin:10px 0 14px;font-weight:800}
@@ -64,13 +67,16 @@
   .center{text-align:center}
   .center .sub{margin:0 auto}
 
+  /* ---------- Intro cards ---------- */
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:44px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
   .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
   .card .icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px;font-size:1.5rem}
   .card h3{font-size:1.15rem;margin-bottom:8px}
   .card p{color:var(--muted);font-size:.95rem}
+  .card .step-tag{display:inline-block;margin-bottom:10px;font-size:.72rem;font-weight:800;letter-spacing:.1em;color:var(--cyan);text-transform:uppercase}
 
+  /* ---------- Onderwater section ---------- */
   .uw{background:#fff}
   .uw-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;margin-top:40px}
   @media(max-width:880px){.uw-grid{grid-template-columns:1fr}}
@@ -80,7 +86,9 @@
   .point b{display:block;font-size:.98rem}
   .point span{color:var(--muted);font-size:.9rem}
   .mock-frame{position:relative}
+  .mock-note{position:absolute;top:-14px;right:-8px;background:var(--amber);color:#241500;font-size:.74rem;font-weight:800;padding:6px 12px;border-radius:999px;box-shadow:0 6px 16px rgba(219,119,6,.35);transform:rotate(3deg)}
 
+  /* ---------- Chatbot section ---------- */
   .bot{background:linear-gradient(180deg,#f2fbfe,#e8f7fd)}
   .bot-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start;margin-top:40px}
   @media(max-width:880px){.bot-grid{grid-template-columns:1fr}}
@@ -97,17 +105,20 @@
   .chat-qr button:hover{background:var(--cyan);color:#04303a}
   .lead-note{margin-top:14px;background:#06202f;border:1px dashed rgba(165,243,252,.4);border-radius:12px;padding:12px 14px;color:#9fd7ec;font-size:.8rem}
 
-  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:44px}
+  /* ---------- Steps ---------- */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:44px;counter-reset:step}
   .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative;box-shadow:var(--shadow)}
   .step .num{width:40px;height:40px;border-radius:12px;background:var(--navy);color:var(--cyan);display:grid;place-items:center;font-weight:800;font-size:1.05rem;margin-bottom:14px}
   .step h4{font-size:1.02rem;margin-bottom:6px}
   .step p{color:var(--muted);font-size:.9rem}
 
+  /* ---------- CTA / contact ---------- */
   .cta-band{background:linear-gradient(120deg,#0d2c4a,#10406b);color:#eaf6ff;border-radius:26px;padding:56px 40px;text-align:center;box-shadow:var(--shadow-lg)}
   .cta-band h2{color:#fff}
   .cta-band p{color:#bcd8ea;max-width:560px;margin:0 auto 28px}
   .cta-band .btn-amber{font-size:1.05rem;padding:14px 30px}
 
+  /* ---------- Footer ---------- */
   footer.site{background:var(--navy-deep);color:#9db8cd;margin-top:80px}
   .foot{max-width:1080px;margin:0 auto;padding:46px 24px 26px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
   @media(max-width:760px){.foot{grid-template-columns:1fr}}
@@ -119,6 +130,7 @@
   .foot p{font-size:.88rem}
   .foot-bottom{border-top:1px solid rgba(157,184,205,.18);max-width:1080px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.8rem;color:#7492a9}
 
+  /* ---------- Floating chat widget ---------- */
   .fab-wrap{position:fixed;bottom:22px;right:22px;z-index:90;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
   .fab-bubble{background:#fff;color:var(--ink);border-radius:14px 14px 4px 14px;padding:10px 16px;font-size:.85rem;font-weight:600;box-shadow:var(--shadow-lg);max-width:230px;border:1px solid var(--line);animation:pop .4s ease both}
   .fab-bubble small{display:block;font-weight:500;color:var(--muted);font-size:.75rem}
@@ -130,7 +142,10 @@
   .chat-panel .cp-head .avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),#0e7490);display:grid;place-items:center;font-size:1.05rem}
   .chat-panel .cp-head b{font-size:.95rem;display:block}
   .chat-panel .cp-head .status{font-size:.72rem;color:#9fe8e0}
-  .chat-panel .cp-head .demo-tag{margin-left:auto;background:rgba(251,191,36,.18);border:1px solid rgba(251,191,36,.7);color:var(--amber);font-size:.66rem;font-weight:800;letter-spacing:.08em;padding:3px 9px;border-radius:999px}
+  .chat-panel .cp-head .demo-tag{background:rgba(251,191,36,.18);border:1px solid rgba(251,191,36,.7);color:var(--amber);font-size:.66rem;font-weight:800;letter-spacing:.08em;padding:3px 9px;border-radius:999px}
+  .chat-panel .cp-head .cp-tools{margin-left:auto;display:flex;align-items:center;gap:6px}
+  .cp-icon-btn{border:none;background:rgba(255,255,255,.14);color:#eaf6ff;width:28px;height:28px;border-radius:8px;font-size:.85rem;cursor:pointer;display:grid;place-items:center;transition:background .15s;font-family:var(--font)}
+  .cp-icon-btn:hover{background:rgba(34,211,238,.4);color:#fff}
   .cp-msgs{flex:1;overflow-y:auto;padding:16px;background:#f2fafd;display:flex;flex-direction:column;gap:10px}
   .cp-msgs .chat-line{font-size:.88rem}
   .cp-input{display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid var(--line)}
@@ -154,6 +169,7 @@
 </head>
 <body>
 
+<!-- ===================== HEADER ===================== -->
 <header class="site">
   <nav class="nav" aria-label="Hoofdnavigatie">
     <a class="logo" href="#top">
@@ -169,6 +185,7 @@
   </nav>
 </header>
 
+<!-- ===================== HERO ===================== -->
 <main id="top">
 <div class="hero">
   <div class="hero-inner">
@@ -188,6 +205,7 @@
   </svg>
 </div>
 
+<!-- ===================== INTRO ===================== -->
 <section>
   <div class="wrap center">
     <span class="kicker">Wat kun je als extra inzetten?</span>
@@ -208,6 +226,7 @@
   </div>
 </section>
 
+<!-- ===================== ONDERWATER ===================== -->
 <section class="uw" id="onderwater">
   <div class="wrap">
     <div class="uw-grid">
@@ -223,6 +242,7 @@
         </div>
       </div>
       <div class="mock-frame">
+        <span class="mock-note">Niet in het menu 🔒</span>
         <svg viewBox="0 0 520 400" role="img" aria-label="Voorbeeld van een onderwaterpagina met persoonlijke actie">
           <defs>
             <linearGradient id="uwbg" x1="0" y1="0" x2="0" y2="1">
@@ -260,6 +280,7 @@
   </div>
 </section>
 
+<!-- ===================== CHATBOT ===================== -->
 <section class="bot" id="chatbot">
   <div class="wrap">
     <div class="bot-grid">
@@ -294,6 +315,7 @@
   </div>
 </section>
 
+<!-- ===================== WERKWIJZE ===================== -->
 <section id="werkwijze">
   <div class="wrap center">
     <span class="kicker">Werkwijze</span>
@@ -307,6 +329,7 @@
   </div>
 </section>
 
+<!-- ===================== CTA ===================== -->
 <section id="contact">
   <div class="wrap">
     <div class="cta-band">
@@ -318,6 +341,7 @@
 </section>
 </main>
 
+<!-- ===================== FOOTER ===================== -->
 <footer class="site">
   <div class="foot">
     <div>
@@ -343,6 +367,7 @@
   </div>
 </footer>
 
+<!-- ===================== FLOATING CHAT WIDGET ===================== -->
 <div class="fab-wrap" id="fabWrap">
   <div class="fab-bubble" id="fabBubble">Vragen? <small>De AI-assistent antwoordt direct →</small></div>
   <button class="fab" id="fabBtn" aria-label="Open chatbot">💬</button>
@@ -351,7 +376,11 @@
     <div class="cp-head">
       <span class="avatar">🤖</span>
       <div><b>AI-assistent</b><span class="status">● online — 24/7</span></div>
-      <span class="demo-tag">DEMO</span>
+      <div class="cp-tools">
+        <span class="demo-tag">DEMO</span>
+        <button type="button" class="cp-icon-btn" id="cpReset" title="Opnieuw beginnen" aria-label="Chat opnieuw beginnen">🔄</button>
+        <button type="button" class="cp-icon-btn" id="cpClose" title="Sluiten" aria-label="Chat sluiten">✕</button>
+      </div>
     </div>
     <div class="cp-msgs" id="cpMsgs"></div>
     <div class="cp-quick" id="cpQuick"></div>
@@ -364,6 +393,7 @@
 
 <script>
 (function(){
+  /* ---------- Floating widget ---------- */
   const fabBtn = document.getElementById('fabBtn');
   const fabBubble = document.getElementById('fabBubble');
   const chatPanel = document.getElementById('chatPanel');
@@ -386,6 +416,22 @@
   });
   setTimeout(function(){ fabBubble.classList.remove('hidden'); }, 1200);
 
+  /* Sluiten & resetten */
+  var cpClose = document.getElementById('cpClose');
+  var cpReset = document.getElementById('cpReset');
+  function closeChat(){ chatPanel.classList.add('hidden'); open = false; }
+  cpClose.addEventListener('click', closeChat);
+  cpReset.addEventListener('click', function(){ if(!open) return; restart(); });
+  document.addEventListener('click', function(e){
+    if(!open) return;
+    if(e.target.closest('#fabWrap')) return;
+    closeChat();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && open) closeChat();
+  });
+
+  /* ---------- Inline mini demo ---------- */
   var inlineAnswers = {
     'Ik wil meer klanten': 'Top! Daar zijn deze toevoegingen precies voor gemaakt. Via de onderwaterpagina stuur je warme leads een persoonlijk aanbod — en de AI-chatbot (rechtsonder 😉) vangt de rest op.',
     'Wat kost het?': 'Goede vraag! Dat hangt af van wat je al hebt. In een gratis gesprek van 15 minuten geef ik direct een indicatie. Stuur een mailtje via de knop "Plan een gesprek".',
@@ -412,6 +458,7 @@
     }, 900);
   });
 
+  /* ---------- Full demo chatbot flow ---------- */
   var state = { stage: 'welcome', name: '', email: '', topic: '' };
   var leadDone = false;
 
@@ -452,15 +499,31 @@
     cpMsgs.scrollTop = cpMsgs.scrollHeight;
   }
 
+  function mainMenu(){
+    return ['🌊 Meer weten over de onderwaterpagina', '🤖 Meer over de AI-chatbot', '💰 Wat kost het?', '🙋 Ik wil een gesprek inplannen'];
+  }
+  function escapeMenu(){
+    return ['⏭ Sla dit over', '❓ Andere vraag stellen'];
+  }
+
+  function restart(){
+    state = { stage: 'topic', name: '', email: '', topic: '' };
+    leadDone = false;
+    cpMsgs.innerHTML = '';
+    clearQuick();
+    botSay('We beginnen opnieuw 🔄 Waar kan ik je mee helpen?', 600);
+    setTimeout(function(){ setQuick(mainMenu()); }, 1400);
+  }
+
   function startFlow(){
     botSay('Hoi! 👋 Ik ben de AI-assistent van Ben TurnOK. In het echt sta ik op de website van een ondernemer en help ik bezoekers direct verder.', 700);
     setTimeout(function(){
       botSay('Waar kan ik je mee helpen?', 700);
       setTimeout(function(){
-        setQuick(['🌊 Meer weten over de onderwaterpagina', '🤖 Meer over de AI-chatbot', '💰 Wat kost het?', '🙋 Ik wil een gesprek inplannen']);
+        state.stage = 'topic';
+        setQuick(mainMenu());
       }, 1500);
     }, 1600);
-    state.stage = 'topic';
   }
 
   var topicAnswers = {
@@ -472,16 +535,45 @@
   function handleQuick(label){
     addMsg(label, 'user');
     clearQuick();
-    if(state.stage === 'topic'){
+
+    /* Keuze uit het hoofdmenu (of opnieuw kiezen na een vraag) */
+    if(state.stage === 'topic' || state.stage === 'done' || state.stage === 'free'){
       state.topic = label.replace(/^[^\s]+\s/, '');
+      if(state.topic.indexOf('gesprek') !== -1) state.topic = 'Een gesprek inplannen';
       botSay(topicAnswers[label] || 'Leuk! Ik help je daar graag mee verder.', 900);
       setTimeout(function(){
-        botSay('Mag ik je naam en e-mail noteren? Dan krijg je snel en persoonlijk antwoord. Eerst je voornaam:', 900);
-      }, 2200);
-      setTimeout(function(){ state.stage = 'name'; }, 2300);
-    } else if(state.stage === 'done'){
-      botSay('Je aanvraag staat al bij me klaar 👍 Ben neemt zo snel mogelijk contact met je op. Nog andere vragen? Stel ze gerust!', 800);
+        botSay('Mag ik je naam en e-mail noteren? Dan krijg je snel en persoonlijk antwoord. Eerst je voornaam — of sla dit gerust over:', 1000);
+        setTimeout(function(){
+          state.stage = 'name';
+          setQuick(escapeMenu());
+        }, 1200);
+      }, 2400);
+      return;
     }
+
+    /* Tijdens naam/e-mail vragen: altijd een uitweg */
+    if(state.stage === 'name' || state.stage === 'email'){
+      if(label.indexOf('Sla dit over') !== -1){
+        botSay('Prima, geen probleem! Je hoeft niets in te vullen. Kan ik je ergens anders mee helpen?', 800);
+        state.stage = 'done';
+        setTimeout(function(){ setQuick(mainMenu()); }, 1400);
+        return;
+      }
+      if(label.indexOf('andere vraag') !== -1){
+        botSay('Zeker! Typ je vraag maar in het veld hieronder — ik help je verder.', 800);
+        state.stage = 'free';
+        return;
+      }
+    }
+  }
+
+  function looksLikeQuestion(t){
+    return t.indexOf('?') !== -1 || t.length > 40;
+  }
+  function freeAnswer(){
+    botSay('Goede vraag! In de volledige versie ben ik opgeleid op alle diensten, prijzen en veelgestelde vragen van de ondernemer, zodat ik dit soort vragen direct en correct beantwoord. Kan ik je ergens anders mee helpen?', 1000);
+    state.stage = 'done';
+    setTimeout(function(){ setQuick(mainMenu()); }, 1600);
   }
 
   cpForm.addEventListener('submit', function(e){
@@ -492,24 +584,38 @@
     cpInput.value = '';
 
     if(state.stage === 'name'){
+      if(looksLikeQuestion(val)){
+        botSay('Daar help ik je graag mee! Tussendoor: wil je je naam achterlaten? Zo niet, kies dan "Sla dit over".', 900);
+        setTimeout(function(){ setQuick(escapeMenu()); }, 1200);
+        return;
+      }
       state.name = val.split(' ')[0];
       state.stage = 'email';
-      botSay('Top, ' + state.name + '! En op welk e-mailadres mag Ben je bereiken?', 700);
+      botSay('Top, ' + state.name + '! En op welk e-mailadres mag Ben je bereiken? Of kies "Sla dit over" als je dat liever niet deelt.', 800);
+      setTimeout(function(){ setQuick(escapeMenu()); }, 1200);
       return;
     }
     if(state.stage === 'email'){
-      if(val.indexOf('@') === -1 || val.indexOf('.') === -1){
-        botSay('Hmm, dat lijkt geen geldig e-mailadres. Kun je het nog een keer proberen?', 700);
+      if(val.indexOf('@') !== -1 && val.indexOf('.') !== -1){
+        state.email = val;
+        state.stage = 'done';
+        botSay('Bedankt, ' + state.name + '! ✅ Je aanvraag is doorgestuurd.', 800);
+        setTimeout(function(){ botSay('Ter info: dit is een demo. In de echte versie zou dit bericht nu automatisch in de mailbox of het CRM van de ondernemer staan:', 900); }, 1400);
+        setTimeout(showLeadCard, 3600);
+        setTimeout(function(){ setQuick(mainMenu()); }, 4200);
         return;
       }
-      state.email = val;
-      state.stage = 'done';
-      botSay('Bedankt, ' + state.name + '! ✅ Je aanvraag is doorgestuurd.', 800);
-      setTimeout(function(){ botSay('Ter info: dit is een demo. In de echte versie zou dit bericht nu automatisch in de mailbox of het CRM van de ondernemer staan:', 900); }, 1400);
-      setTimeout(showLeadCard, 3600);
+      if(looksLikeQuestion(val)){
+        botSay('Dat lijkt eerder een vraag dan een e-mailadres 😊 In de volledige versie beantwoord ik hem direct. Wil je je e-mailadres alsnog achterlaten, of kies je "Sla dit over"?', 1000);
+        setTimeout(function(){ setQuick(escapeMenu()); }, 1200);
+        return;
+      }
+      botSay('Hmm, dat lijkt geen geldig e-mailadres (bijv. naam@bedrijf.nl). Probeer het nog eens — of kies "Sla dit over" om gewoon verder te gaan.', 800);
+      setTimeout(function(){ setQuick(escapeMenu()); }, 1200);
       return;
     }
-    botSay('Goede vraag! In de volledige versie ben ik opgeleid op alle diensten, prijzen en veelgestelde vragen van de ondernemer, zodat ik dit soort vragen direct en correct beantwoord. Wil je zien hoe ik een lead verzamel? Klik op een van de knoppen hierboven of vraag "plan een gesprek".', 1100);
+    /* Vrij chatten of opnieuw een keuze maken */
+    freeAnswer();
   });
 })();
 </script>
