@@ -422,11 +422,15 @@
   function closeChat(){ chatPanel.classList.add('hidden'); open = false; }
   cpClose.addEventListener('click', closeChat);
   cpReset.addEventListener('click', function(){ if(!open) return; restart(); });
+  /* Sluiten bij klik buiten de chat.
+     Belangrijk: capture-fase (true), zodat de check plaatsvindt VOORDAT een
+     aangeklikte snelknop uit de pagina wordt gehaald — anders ziet de check
+     een losgekoppeld element en sluit de chat ten onrechte. */
   document.addEventListener('click', function(e){
     if(!open) return;
     if(e.target.closest('#fabWrap')) return;
     closeChat();
-  });
+  }, true);
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape' && open) closeChat();
   });
