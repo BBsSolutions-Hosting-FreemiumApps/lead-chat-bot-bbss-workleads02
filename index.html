@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Extra voor je website — onderwaterpagina &amp; AI-chatbot</title>
+<meta name="description" content="Twee krachtige toevoegingen op je bestaande website: een onderwaterpagina voor warme leads en een AI-chatbot die leads voor je verzamelt. Demo door Ben TurnOK." />
+<style>
+  :root{
+    --navy:#0c2340;
+    --navy-deep:#081a2f;
+    --ink:#12253a;
+    --cyan:#22d3ee;
+    --cyan-soft:#a5f3fc;
+    --amber:#fbbf24;
+    --amber-deep:#d97706;
+    --paper:#f6fafd;
+    --card:#ffffff;
+    --muted:#5b7186;
+    --line:#dbe7f0;
+    --ok:#10b981;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(8,26,47,.10);
+    --shadow-lg:0 24px 60px rgba(8,26,47,.18);
+    --font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);background:var(--paper);color:var(--ink);line-height:1.6}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(12,35,64,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(165,243,252,.15)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px;max-width:1080px;margin:0 auto}
+  .logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;letter-spacing:.2px}
+  .logo .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--cyan),#0e7490);display:grid;place-items:center;font-size:15px;color:#062a33}
+  .logo small{display:block;font-weight:500;font-size:.68rem;color:var(--cyan-soft);letter-spacing:.14em;text-transform:uppercase}
+  .nav-links{display:flex;gap:22px;align-items:center}
+  .nav-links a{color:#cfe6f3;text-decoration:none;font-size:.92rem;font-weight:600;transition:color .2s}
+  .nav-links a:hover{color:var(--cyan)}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font-family:var(--font);font-weight:700;text-decoration:none;border-radius:999px;transition:transform .15s,box-shadow .2s,background .2s}
+  .btn:active{transform:scale(.97)}
+  .btn-amber{background:var(--amber);color:#241500;padding:10px 20px;font-size:.95rem;box-shadow:0 6px 18px rgba(251,191,36,.35)}
+  .btn-amber:hover{box-shadow:0 10px 26px rgba(251,191,36,.5);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:#eaf6ff;border:1.5px solid rgba(165,243,252,.4);padding:9px 19px;font-size:.92rem}
+  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+  @media(max-width:760px){.nav-links a:not(.btn){display:none}}
+
+  .hero{background:linear-gradient(180deg,var(--navy-deep) 0%,#0d2c4f 60%,#10406b 100%);color:#eaf6ff;position:relative;overflow:hidden}
+  .hero .waves{position:absolute;left:0;right:0;bottom:-2px;width:100%;pointer-events:none}
+  .hero-inner{position:relative;padding:84px 24px 130px;max-width:880px;margin:0 auto;text-align:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.45);color:var(--cyan-soft);padding:7px 16px;border-radius:999px;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .hero h1{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.12;margin:22px 0 18px;font-weight:800}
+  .hero h1 em{font-style:normal;color:var(--cyan);position:relative}
+  .hero p.lead{font-size:clamp(1rem,2vw,1.18rem);color:#bcd8ea;max-width:640px;margin:0 auto 30px}
+  .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .hero-note{margin-top:18px;font-size:.85rem;color:#8fb4cc}
+
+  section{padding:78px 0}
+  .kicker{color:var(--amber-deep);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem}
+  h2{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.2;margin:10px 0 14px;font-weight:800}
+  .sub{color:var(--muted);max-width:640px;font-size:1.05rem}
+  .center{text-align:center}
+  .center .sub{margin:0 auto}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:44px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+  .card .icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px;font-size:1.5rem}
+  .card h3{font-size:1.15rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.95rem}
+
+  .uw{background:#fff}
+  .uw-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;margin-top:40px}
+  @media(max-width:880px){.uw-grid{grid-template-columns:1fr}}
+  .uw-points{margin-top:22px;display:grid;gap:14px}
+  .point{display:flex;gap:14px;align-items:flex-start}
+  .point .dot{flex:0 0 30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#d9f6fc,#b6ecf7);display:grid;place-items:center;font-size:.95rem}
+  .point b{display:block;font-size:.98rem}
+  .point span{color:var(--muted);font-size:.9rem}
+  .mock-frame{position:relative}
+
+  .bot{background:linear-gradient(180deg,#f2fbfe,#e8f7fd)}
+  .bot-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start;margin-top:40px}
+  @media(max-width:880px){.bot-grid{grid-template-columns:1fr}}
+  .bot-benefits{margin-top:22px;display:grid;gap:14px}
+  .inline-chat{background:#0f2a44;border-radius:20px;box-shadow:var(--shadow-lg);overflow:hidden;border:1px solid rgba(165,243,252,.2)}
+  .inline-chat .chat-head{display:flex;align-items:center;gap:10px;background:linear-gradient(120deg,#113a5e,#0d2c4a);color:#eaf6ff;padding:12px 16px;font-weight:700}
+  .inline-chat .chat-head .status{font-size:.75rem;font-weight:500;color:#9fe8e0}
+  .inline-chat .chat-body{padding:18px;min-height:200px;display:flex;flex-direction:column;gap:10px}
+  .chat-line{max-width:85%;padding:10px 14px;border-radius:14px;font-size:.9rem;line-height:1.45}
+  .chat-line.bot-msg{background:#1b4569;color:#dff2ff;border-bottom-left-radius:4px;align-self:flex-start}
+  .chat-line.user-msg{background:var(--cyan);color:#04303a;border-bottom-right-radius:4px;align-self:flex-end;font-weight:600}
+  .chat-qr{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .chat-qr button{background:rgba(34,211,238,.12);border:1.5px solid rgba(34,211,238,.6);color:var(--cyan-soft);border-radius:999px;padding:7px 14px;font-size:.83rem;font-weight:700;cursor:pointer;font-family:var(--font);transition:background .15s,color .15s}
+  .chat-qr button:hover{background:var(--cyan);color:#04303a}
+  .lead-note{margin-top:14px;background:#06202f;border:1px dashed rgba(165,243,252,.4);border-radius:12px;padding:12px 14px;color:#9fd7ec;font-size:.8rem}
+
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:44px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative;box-shadow:var(--shadow)}
+  .step .num{width:40px;height:40px;border-radius:12px;background:var(--navy);color:var(--cyan);display:grid;place-items:center;font-weight:800;font-size:1.05rem;margin-bottom:14px}
+  .step h4{font-size:1.02rem;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:.9rem}
+
+  .cta-band{background:linear-gradient(120deg,#0d2c4a,#10406b);color:#eaf6ff;border-radius:26px;padding:56px 40px;text-align:center;box-shadow:var(--shadow-lg)}
+  .cta-band h2{color:#fff}
+  .cta-band p{color:#bcd8ea;max-width:560px;margin:0 auto 28px}
+  .cta-band .btn-amber{font-size:1.05rem;padding:14px 30px}
+
+  footer.site{background:var(--navy-deep);color:#9db8cd;margin-top:80px}
+  .foot{max-width:1080px;margin:0 auto;padding:46px 24px 26px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+  @media(max-width:760px){.foot{grid-template-columns:1fr}}
+  .foot h5{color:#eaf6ff;font-size:.95rem;margin-bottom:12px}
+  .foot a{display:block;text-decoration:none;padding:4px 0;font-size:.9rem}
+  .foot a:hover{color:var(--cyan)}
+  .foot .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;margin-bottom:12px}
+  .foot .brand .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--cyan),#0e7490);display:grid;place-items:center;font-size:13px;color:#062a33}
+  .foot p{font-size:.88rem}
+  .foot-bottom{border-top:1px solid rgba(157,184,205,.18);max-width:1080px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.8rem;color:#7492a9}
+
+  .fab-wrap{position:fixed;bottom:22px;right:22px;z-index:90;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+  .fab-bubble{background:#fff;color:var(--ink);border-radius:14px 14px 4px 14px;padding:10px 16px;font-size:.85rem;font-weight:600;box-shadow:var(--shadow-lg);max-width:230px;border:1px solid var(--line);animation:pop .4s ease both}
+  .fab-bubble small{display:block;font-weight:500;color:var(--muted);font-size:.75rem}
+  @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .fab{width:62px;height:62px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(135deg,var(--cyan),#0891b2);color:#04303a;font-size:1.7rem;display:grid;place-items:center;box-shadow:0 12px 30px rgba(6,182,212,.45);transition:transform .15s}
+  .fab:hover{transform:scale(1.07)}
+  .chat-panel{width:min(340px,calc(100vw - 44px));height:480px;background:#fff;border-radius:20px;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;overflow:hidden;animation:pop .3s ease both;border:1px solid var(--line)}
+  .chat-panel .cp-head{background:linear-gradient(120deg,#113a5e,#0d2c4a);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px}
+  .chat-panel .cp-head .avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),#0e7490);display:grid;place-items:center;font-size:1.05rem}
+  .chat-panel .cp-head b{font-size:.95rem;display:block}
+  .chat-panel .cp-head .status{font-size:.72rem;color:#9fe8e0}
+  .chat-panel .cp-head .demo-tag{margin-left:auto;background:rgba(251,191,36,.18);border:1px solid rgba(251,191,36,.7);color:var(--amber);font-size:.66rem;font-weight:800;letter-spacing:.08em;padding:3px 9px;border-radius:999px}
+  .cp-msgs{flex:1;overflow-y:auto;padding:16px;background:#f2fafd;display:flex;flex-direction:column;gap:10px}
+  .cp-msgs .chat-line{font-size:.88rem}
+  .cp-input{display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid var(--line)}
+  .cp-input input{flex:1;border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;font-family:var(--font);font-size:.9rem;outline:none}
+  .cp-input input:focus{border-color:var(--cyan)}
+  .cp-input button{border:none;background:var(--navy);color:var(--cyan);width:44px;border-radius:50%;font-size:1.1rem;cursor:pointer;transition:background .15s}
+  .cp-input button:hover{background:#155280}
+  .cp-quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px;background:#fff}
+  .cp-quick button{background:#eaf9ff;border:1.5px solid #9fe3f5;color:#0b5670;border-radius:999px;padding:7px 13px;font-size:.8rem;font-weight:700;cursor:pointer;font-family:var(--font);transition:all .15s}
+  .cp-quick button:hover{background:var(--cyan);color:#04303a}
+  .typing{display:inline-flex;gap:4px;padding:12px 16px;background:#dcecf5;border-radius:14px;border-bottom-left-radius:4px;align-self:flex-start}
+  .typing i{width:7px;height:7px;border-radius:50%;background:#7aa5bd;animation:blink 1.2s infinite}
+  .typing i:nth-child(2){animation-delay:.2s}
+  .typing i:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+  .lead-card{background:#06202f;color:#dff2ff;border:1px solid rgba(52,211,235,.35);border-radius:14px;padding:12px 14px;font-size:.8rem;align-self:flex-start;max-width:90%}
+  .lead-card b{color:var(--cyan-soft)}
+  .lead-card .lc-title{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);font-weight:800;display:block;margin-bottom:6px}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <nav class="nav" aria-label="Hoofdnavigatie">
+    <a class="logo" href="#top">
+      <span class="mark">⚡</span>
+      <span>Ben TurnOK<small>web &amp; leads · bbss.pro</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#onderwater">Onderwaterpagina</a>
+      <a href="#chatbot">AI-chatbot</a>
+      <a href="#werkwijze">Werkwijze</a>
+      <a class="btn btn-amber" href="#contact">Plan een gesprek</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="hero-inner">
+    <span class="badge">· Demo-pagina ·</span>
+    <h1>Haal <em>meer leads</em> uit je bestaande website</h1>
+    <p class="lead">Je website is er al — maar hij kan véél harder voor je werken. Met twee slimme toevoegingen vang je warme leads en laat je een AI-assistent 24/7 voor je doorverkopen. Zonder dat je site opnieuw gebouwd hoeft te worden.</p>
+    <div class="hero-cta">
+      <a class="btn btn-amber" href="#onderwater">Bekijk de mogelijkheden ↓</a>
+      <a class="btn btn-ghost" href="#chatbot">Probeer de chatbot</a>
+    </div>
+    <p class="hero-note">Precies zoals op deze pagina: alles wat je hier ziet kun je als extra op je eigen website inzetten.</p>
+  </div>
+  <svg class="waves" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="rgba(165,243,252,.10)" d="M0,40 C240,90 480,0 720,40 C960,80 1200,10 1440,50 L1440,110 L0,110 Z"></path>
+    <path fill="rgba(246,250,253,.35)" d="M0,70 C260,20 520,95 780,60 C1040,25 1240,80 1440,60 L1440,110 L0,110 Z"></path>
+    <path fill="#f6fafd" d="M0,90 C300,55 600,105 900,80 C1140,60 1300,90 1440,85 L1440,110 L0,110 Z"></path>
+  </svg>
+</div>
+
+<section>
+  <div class="wrap center">
+    <span class="kicker">Wat kun je als extra inzetten?</span>
+    <h2>Twee toevoegingen, één doel: méér aanvragen</h2>
+    <p class="sub">Beide toevoegingen worden naadloos in je huidige website geplaatst. Geen nieuw ontwerp, geen migratie — alleen extra rendement.</p>
+    <div class="cards">
+      <article class="card">
+        <div class="icon" style="background:linear-gradient(135deg,#d9f6fc,#b6ecf7)">🌊</div>
+        <h3>Onderwaterpagina</h3>
+        <p>Een verborgen actiepagina mét een verleidelijk aanbod — alleen zichtbaar voor leads aan wie jíj de link stuurt. Geen menu, geen afleiding, één heldere actie.</p>
+      </article>
+      <article class="card">
+        <div class="icon" style="background:linear-gradient(135deg,#fef3c7,#fde68a)">🤖</div>
+        <h3>AI-leadchatbot</h3>
+        <p>Een chatbot die dag én nacht vragen beantwoordt, bezoekers voor zich wint en hun contactgegevens netjes bij je aflevert. Proef hem hieronder zelf!</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="uw" id="onderwater">
+  <div class="wrap">
+    <div class="uw-grid">
+      <div>
+        <span class="kicker">Extra 1</span>
+        <h2>De onderwaterpagina: je beste verkooppraatje, verborgen onder water</h2>
+        <p class="sub">Een onderwaterpagina staat níet in je menu. Hij bestaat alleen voor mensen aan wie jíj de link stuurt — via WhatsApp, e-mail of een persoonlijk bericht. Precies zoals deze pagina die je nu leest.</p>
+        <div class="uw-points">
+          <div class="point"><span class="dot">🎯</span><div><b>Alleen voor warme leads</b><span>De ontvanger voelt zich gezien en speciaal: "dit aanbod is voor mij". Dat converteert veel beter dan een openbare actie.</span></div></div>
+          <div class="point"><span class="dot">🚫</span><div><b>Nul afleiding</b><span>Geen menu, geen andere knoppen. Één aanbod, één formulier, één knop. Niets wat de aandacht afleidt.</span></div></div>
+          <div class="point"><span class="dot">📱</span><div><b>Overal te delen</b><span>Stuur de link in een DM, een opvolgmail of na een goed gesprek. De pagina past op elk apparaat.</span></div></div>
+          <div class="point"><span class="dot">📈</span><div><b>Meetbaar</b><span>Je ziet precies wie de pagina bezoekt en invult — en dus welke aanpak werkt.</span></div></div>
+        </div>
+      </div>
+      <div class="mock-frame">
+        <svg viewBox="0 0 520 400" role="img" aria-label="Voorbeeld van een onderwaterpagina met persoonlijke actie">
+          <defs>
+            <linearGradient id="uwbg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0e3a5c"/><stop offset="1" stop-color="#0a2a45"/>
+            </linearGradient>
+            <linearGradient id="amberbtn" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#f59e0b"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="520" height="400" rx="16" fill="url(#uwbg)"/>
+          <path d="M0 300 C 80 280 140 320 220 300 C 300 280 360 320 440 300 C 480 290 500 305 520 298" fill="none" stroke="rgba(165,243,252,.25)" stroke-width="2"/>
+          <path d="M0 330 C 90 315 150 345 240 330 C 330 315 390 345 470 332" fill="none" stroke="rgba(165,243,252,.15)" stroke-width="2"/>
+          <path d="M0 360 C 80 348 160 372 260 360 C 360 348 430 370 520 362" fill="none" stroke="rgba(165,243,252,.1)" stroke-width="2"/>
+          <circle cx="470" cy="80" r="5" fill="rgba(165,243,252,.18)"/>
+          <circle cx="452" cy="105" r="3" fill="rgba(165,243,252,.25)"/>
+          <circle cx="480" cy="125" r="7" fill="rgba(165,243,252,.12)"/>
+          <circle cx="38" cy="70" r="4" fill="rgba(165,243,252,.2)"/>
+          <circle cx="52" cy="95" r="6" fill="rgba(165,243,252,.12)"/>
+          <rect x="120" y="42" rx="999" ry="18" width="280" height="30" fill="rgba(34,211,238,.15)" stroke="#22d3ee" stroke-width="1"/>
+          <text x="260" y="62" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#a5f3fc">⚡ PERSOONLIJK AANBOD — ALLEEN VOOR JOU</text>
+          <text x="260" y="110" text-anchor="middle" font-family="system-ui,sans-serif" font-size="26" font-weight="800" fill="#ffffff">Speciale actie voor</text>
+          <text x="260" y="140" text-anchor="middle" font-family="system-ui,sans-serif" font-size="26" font-weight="800" fill="#22d3ee">[klantnaam]</text>
+          <rect x="120" y="160" rx="4" width="280" height="9" fill="rgba(223,242,255,.55)"/>
+          <rect x="150" y="177" rx="4" width="220" height="9" fill="rgba(223,242,255,.35)"/>
+          <rect x="140" y="205" rx="10" width="240" height="34" fill="rgba(255,255,255,.10)" stroke="rgba(165,243,252,.35)"/>
+          <rect x="152" y="216" rx="3" width="90" height="11" fill="rgba(223,242,255,.35)"/>
+          <rect x="140" y="248" rx="10" width="240" height="34" fill="rgba(255,255,255,.10)" stroke="rgba(165,243,252,.35)"/>
+          <rect x="152" y="259" rx="3" width="70" height="11" fill="rgba(223,242,255,.35)"/>
+          <rect x="140" y="295" rx="999" width="240" height="44" fill="url(#amberbtn)"/>
+          <text x="260" y="323" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="800" fill="#241500">Mijn plek reserveren →</text>
+          <text x="260" y="368" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="rgba(157,184,205,.8)">Deze pagina staat nergens in het menu · Alleen via jouw link</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bot" id="chatbot">
+  <div class="wrap">
+    <div class="bot-grid">
+      <div>
+        <span class="kicker">Extra 2</span>
+        <h2>De AI-leadchatbot: je hardste verkoper werkt 's nachts door</h2>
+        <p class="sub">Bezoekers met vragen klikken weg als niemand antwoordt. Een AI-chatbot vangt ze op — stelt de juiste vragen, maakt het gesprek persoonlijk en levert nette leads bij je af.</p>
+        <div class="bot-benefits">
+          <div class="point"><span class="dot">🕰️</span><div><b>24/7 bereikbaar</b><span>Antwoord op elk moment, ook buiten kantooruren en in het weekend.</span></div></div>
+          <div class="point"><span class="dot">🧠</span><div><b>Opgeleid op jouw diensten</b><span>De bot kent je aanbod, prijzen en veelgestelde vragen, en verkoopt jouw verhaal.</span></div></div>
+          <div class="point"><span class="dot">📥</span><div><b>Leads netjes afgeleverd</b><span>Naam, e-mail en wens van de klant komen netjes bij je binnen — klaar voor opvolging.</span></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="inline-chat">
+          <div class="chat-head">
+            <span style="font-size:1.3rem">🤖</span>
+            <div>Zo ziet het eruit bij je klant<br><span class="status">● online — antwoordt direct</span></div>
+          </div>
+          <div class="chat-body" id="inlineBody">
+            <div class="chat-line bot-msg">Hoi! 👋 Leuk dat je er bent. Ik help je direct op weg — waar ben je naar op zoek?</div>
+            <div class="chat-qr" id="inlineQr">
+              <button type="button" data-q="Ik wil meer klanten">Ik wil meer klanten</button>
+              <button type="button" data-q="Wat kost het?">Wat kost het?</button>
+              <button type="button" data-q="Even contact leggen">Even contact leggen</button>
+            </div>
+          </div>
+        </div>
+        <p class="lead-note" style="margin-top:14px">👆 Dit is een vereenvoudigde proefversie. Rechtsonder op deze pagina staat de <b>volledige demo-chatbot</b> die ook je contactgegevens verzamelt — probeer hem gerust!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="werkwijze">
+  <div class="wrap center">
+    <span class="kicker">Werkwijze</span>
+    <h2>Binnen een week live op je site</h2>
+    <p class="sub">Van kennismaking tot werkende toevoeging — zonder dat je ergens omkijken naar hebt.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h4>Kennismaking</h4><p>We bellen 15 minuten over je doelen, je doelgroep en welk aanbod het beste werkt als "onderwateractie".</p></div>
+      <div class="step"><div class="num">2</div><h4>Bouw &amp; inpassing</h4><p>Ik bouw de pagina en chatbot in de stijl van je bestaande website en zet ze klaar op een testomgeving.</p></div>
+      <div class="step"><div class="num">3</div><h4>Live &amp; eerste leads</h4><p>Na je goedkeuring gaat alles live. De eerste leads komen vanzelf binnen — jij hoeft alleen nog op te volgen.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>Nieuwsgierig wat dit voor jouw website oplevert?</h2>
+      <p>Stuur me een bericht en ik laat je binnen een paar dagen zien hoe een onderwaterpagina en AI-chatbot er op jíj site uit zouden zien — met een concrete, vrijblijvende inschatting.</p>
+      <a class="btn btn-amber" href="mailto:info@bbss.pro?subject=Interesse%20in%20onderwaterpagina%20%2B%20AI-chatbot">✉️ Plan een gratis gesprek</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="foot">
+    <div>
+      <div class="brand"><span class="mark">⚡</span> Ben TurnOK</div>
+      <p>Web &amp; lead-oplossingen voor ondernemers die meer uit hun website willen halen. Snel, persoonlijk en zonder technische rompslomp voor jou.</p>
+    </div>
+    <div>
+      <h5>Op deze pagina</h5>
+      <a href="#onderwater">Onderwaterpagina</a>
+      <a href="#chatbot">AI-leadchatbot</a>
+      <a href="#werkwijze">Werkwijze</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <a href="mailto:info@bbss.pro">info@bbss.pro</a>
+      <a href="https://bbss.pro" target="_blank" rel="noopener">bbss.pro</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Ben TurnOK · Alle rechten voorbehouden</span>
+    <span>Deze pagina is zelf een onderwaterpagina — je kreeg de link van mij 😉</span>
+  </div>
+</footer>
+
+<div class="fab-wrap" id="fabWrap">
+  <div class="fab-bubble" id="fabBubble">Vragen? <small>De AI-assistent antwoordt direct →</small></div>
+  <button class="fab" id="fabBtn" aria-label="Open chatbot">💬</button>
+
+  <div class="chat-panel hidden" id="chatPanel" role="dialog" aria-label="Demo chatbot">
+    <div class="cp-head">
+      <span class="avatar">🤖</span>
+      <div><b>AI-assistent</b><span class="status">● online — 24/7</span></div>
+      <span class="demo-tag">DEMO</span>
+    </div>
+    <div class="cp-msgs" id="cpMsgs"></div>
+    <div class="cp-quick" id="cpQuick"></div>
+    <form class="cp-input" id="cpForm">
+      <input type="text" id="cpInput" placeholder="Typ je bericht…" autocomplete="off" />
+      <button type="submit" aria-label="Verstuur">➤</button>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  const fabBtn = document.getElementById('fabBtn');
+  const fabBubble = document.getElementById('fabBubble');
+  const chatPanel = document.getElementById('chatPanel');
+  const cpMsgs = document.getElementById('cpMsgs');
+  const cpQuick = document.getElementById('cpQuick');
+  const cpForm = document.getElementById('cpForm');
+  const cpInput = document.getElementById('cpInput');
+  let started = false, open = false;
+
+  function openChat(){
+    open = true;
+    chatPanel.classList.remove('hidden');
+    fabBubble.classList.add('hidden');
+    if(!started){ started = true; startFlow(); }
+    setTimeout(function(){ cpInput.focus(); }, 60);
+  }
+  fabBtn.addEventListener('click', function(){
+    if(open){ chatPanel.classList.add('hidden'); open = false; }
+    else openChat();
+  });
+  setTimeout(function(){ fabBubble.classList.remove('hidden'); }, 1200);
+
+  var inlineAnswers = {
+    'Ik wil meer klanten': 'Top! Daar zijn deze toevoegingen precies voor gemaakt. Via de onderwaterpagina stuur je warme leads een persoonlijk aanbod — en de AI-chatbot (rechtsonder 😉) vangt de rest op.',
+    'Wat kost het?': 'Goede vraag! Dat hangt af van wat je al hebt. In een gratis gesprek van 15 minuten geef ik direct een indicatie. Stuur een mailtje via de knop "Plan een gesprek".',
+    'Even contact leggen': 'Prima! Scroll naar beneden en klik op "Plan een gratis gesprek" — ik reageer meestal binnen een dag.'
+  };
+  var inlineBody = document.getElementById('inlineBody');
+  var inlineQr = document.getElementById('inlineQr');
+  inlineQr.addEventListener('click', function(e){
+    var btn = e.target.closest('button'); if(!btn) return;
+    var q = btn.getAttribute('data-q');
+    var userMsg = document.createElement('div');
+    userMsg.className = 'chat-line user-msg'; userMsg.textContent = q;
+    inlineBody.appendChild(userMsg);
+    inlineQr.remove();
+    var typing = document.createElement('div');
+    typing.className = 'typing'; typing.innerHTML = '<i></i><i></i><i></i>';
+    inlineBody.appendChild(typing);
+    inlineBody.scrollIntoView({block:'nearest'});
+    setTimeout(function(){
+      typing.remove();
+      var ans = document.createElement('div');
+      ans.className = 'chat-line bot-msg'; ans.textContent = inlineAnswers[q];
+      inlineBody.appendChild(ans);
+    }, 900);
+  });
+
+  var state = { stage: 'welcome', name: '', email: '', topic: '' };
+  var leadDone = false;
+
+  function addMsg(text, who){
+    var el = document.createElement('div');
+    el.className = 'chat-line ' + (who === 'user' ? 'user-msg' : 'bot-msg');
+    el.textContent = text;
+    cpMsgs.appendChild(el);
+    cpMsgs.scrollTop = cpMsgs.scrollHeight;
+  }
+  function botSay(text, delay){
+    var t = document.createElement('div');
+    t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>';
+    cpMsgs.appendChild(t); cpMsgs.scrollTop = cpMsgs.scrollHeight;
+    setTimeout(function(){ t.remove(); addMsg(text, 'bot'); }, delay || 800);
+  }
+  function setQuick(options){
+    cpQuick.innerHTML = '';
+    (options || []).forEach(function(label){
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = label;
+      b.addEventListener('click', function(){ handleQuick(label); });
+      cpQuick.appendChild(b);
+    });
+  }
+  function clearQuick(){ cpQuick.innerHTML = ''; }
+
+  function showLeadCard(){
+    if(leadDone) return; leadDone = true;
+    var card = document.createElement('div');
+    card.className = 'lead-card';
+    card.innerHTML = '<span class="lc-title">📥 Lead binnengekomen bij de ondernemer</span>' +
+      '<b>Naam:</b> ' + state.name + '<br>' +
+      '<b>E-mail:</b> ' + state.email + '<br>' +
+      '<b>Interesse:</b> ' + state.topic + '<br>' +
+      '<b>Moment:</b> vandaag, nu meteen';
+    cpMsgs.appendChild(card);
+    cpMsgs.scrollTop = cpMsgs.scrollHeight;
+  }
+
+  function startFlow(){
+    botSay('Hoi! 👋 Ik ben de AI-assistent van Ben TurnOK. In het echt sta ik op de website van een ondernemer en help ik bezoekers direct verder.', 700);
+    setTimeout(function(){
+      botSay('Waar kan ik je mee helpen?', 700);
+      setTimeout(function(){
+        setQuick(['🌊 Meer weten over de onderwaterpagina', '🤖 Meer over de AI-chatbot', '💰 Wat kost het?', '🙋 Ik wil een gesprek inplannen']);
+      }, 1500);
+    }, 1600);
+    state.stage = 'topic';
+  }
+
+  var topicAnswers = {
+    '🌊 Meer weten over de onderwaterpagina': 'De onderwaterpagina is een verborgen actiepagina die je alleen naar warme leads stuurt. Geen menu, geen afleiding — één persoonlijk aanbod dat veel beter converteert. Scrol even omhoog naar "Extra 1" voor een voorbeeld!',
+    '🤖 Meer over de AI-chatbot': 'Dat ben ik 😄 Ik antwoord 24/7 op vragen van websitebezoekers, geef informatie en verzamel nette contactgegevens. Zo verlies je nooit meer een klant die "alleen even een vraag" had.',
+    '💰 Wat kost het?': 'Dat hangt af van je huidige website en wat je wilt. Ben geeft altijd eerst een gratis, vrijblijvende indicatie. Zal ik je contactgegevens noteren zodat hij je persoonlijk kan antwoorden?'
+  };
+
+  function handleQuick(label){
+    addMsg(label, 'user');
+    clearQuick();
+    if(state.stage === 'topic'){
+      state.topic = label.replace(/^[^\s]+\s/, '');
+      botSay(topicAnswers[label] || 'Leuk! Ik help je daar graag mee verder.', 900);
+      setTimeout(function(){
+        botSay('Mag ik je naam en e-mail noteren? Dan krijg je snel en persoonlijk antwoord. Eerst je voornaam:', 900);
+      }, 2200);
+      setTimeout(function(){ state.stage = 'name'; }, 2300);
+    } else if(state.stage === 'done'){
+      botSay('Je aanvraag staat al bij me klaar 👍 Ben neemt zo snel mogelijk contact met je op. Nog andere vragen? Stel ze gerust!', 800);
+    }
+  }
+
+  cpForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = cpInput.value.trim();
+    if(!val) return;
+    addMsg(val, 'user');
+    cpInput.value = '';
+
+    if(state.stage === 'name'){
+      state.name = val.split(' ')[0];
+      state.stage = 'email';
+      botSay('Top, ' + state.name + '! En op welk e-mailadres mag Ben je bereiken?', 700);
+      return;
+    }
+    if(state.stage === 'email'){
+      if(val.indexOf('@') === -1 || val.indexOf('.') === -1){
+        botSay('Hmm, dat lijkt geen geldig e-mailadres. Kun je het nog een keer proberen?', 700);
+        return;
+      }
+      state.email = val;
+      state.stage = 'done';
+      botSay('Bedankt, ' + state.name + '! ✅ Je aanvraag is doorgestuurd.', 800);
+      setTimeout(function(){ botSay('Ter info: dit is een demo. In de echte versie zou dit bericht nu automatisch in de mailbox of het CRM van de ondernemer staan:', 900); }, 1400);
+      setTimeout(showLeadCard, 3600);
+      return;
+    }
+    botSay('Goede vraag! In de volledige versie ben ik opgeleid op alle diensten, prijzen en veelgestelde vragen van de ondernemer, zodat ik dit soort vragen direct en correct beantwoord. Wil je zien hoe ik een lead verzamel? Klik op een van de knoppen hierboven of vraag "plan een gesprek".', 1100);
+  });
+})();
+</script>
+</body>
+</html>
